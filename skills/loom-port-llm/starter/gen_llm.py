@@ -7522,7 +7522,7 @@ def moe_kernels(row_scale, gemm_fn):
     import gen_moe as GM
     rty = TENS[f"blk.{MOE['leading_dense']}.ffn_gate_inp.weight"]["type"]
     a = (H, MOE["experts"], MOE["used"], MOE["gating"], MOE["norm_weights"], MOE["probs_bias"] or MOE.get("router_bias", False), rty)
-    parts = [GM.route(*a, scale=MOE.get("scale", 1.0)), GM.route_prefill_live(*a, scale=MOE.get("scale", 1.0)), GM.row_scale_tiles(row_scale)]
+    parts = [GM.route(*a, scale=MOE.get("scale", 1.0), n_group=MOE.get("n_group", 0), topk_group=MOE.get("topk_group", 0)), GM.route_prefill_live(*a, scale=MOE.get("scale", 1.0), n_group=MOE.get("n_group", 0), topk_group=MOE.get("topk_group", 0)), GM.row_scale_tiles(row_scale)]
     if GM.route_lg():   # choice moe.route.decode_lg (the launches: the post-pass in __main__)
         parts.append(GM.route_lg_kernels(*a, scale=MOE.get("scale", 1.0)))
     if moe_route_gemm():
