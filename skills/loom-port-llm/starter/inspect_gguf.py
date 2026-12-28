@@ -308,11 +308,11 @@ cfg["attn_sinks"] = "blk.0.attn_sinks.weight" in tensors
 # experts (Qwen: with a sigmoid gate, ffn_gate_inp_shexp). llama.cpp hard-codes some routing choices per architecture
 # instead of writing them to the GGUF; MOE_DEFAULTS mirrors src/models/<arch>.cpp (build_moe_ffn's norm_w and gating).
 MOE_DEFAULTS = {"qwen3moe": {"gating": 1, "norm_weights": True}, "qwen35moe": {"gating": 1, "norm_weights": True},
+                # bailingmoe2 (Ling-mini-2.0 / Ring-mini-2.0): sigmoid gating + normalized weights + 8-group top-4 routing.
+                "bailingmoe2": {"gating": 2, "norm_weights": True},
                 "qwen4exp": {"gating": 1, "norm_weights": True},
                 "qwen3next": {"gating": 1, "norm_weights": True}, "qwen2moe": {"gating": 1, "norm_weights": False},
                 "gemma4": {"gating": 1, "norm_weights": True}, "mellum": {"gating": 1, "norm_weights": True},
-                # bailingmoe2 (Ling-mini-2.0 / Ring-mini-2.0): sigmoid gating + normalized weights + 8-group top-4 routing.
-                "bailingmoe2": {"gating": 2, "norm_weights": True},
                 # gpt-oss: SOFTMAX_WEIGHT (top-k of the biased logits, softmax over the k), LLM_FFN_SWIGLU_OAI_MOE
                 "gpt-oss": {"gating": 3, "norm_weights": False, "act": "swiglu_oai", "swiglu_alpha": 1.702, "swiglu_limit": 7.0}}
 if A("expert_count"):
